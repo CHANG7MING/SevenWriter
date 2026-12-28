@@ -12,6 +12,7 @@
 - 工程 pilot harness 与首轮 Codex 结果；发现并修正资料校核席否决范围与场景交付物完整性提示词。
 - Antigravity/Claude 第二模型家族 pilot；修正 reviewer 返回字符串 issues 时的报告渲染崩溃。
 - Linux.do 外部分享与盲评招募草稿。
+- README 增加 Linux.do 社区徽章入口。
 
 ### Fixed
 

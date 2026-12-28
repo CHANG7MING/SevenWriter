@@ -24,6 +24,7 @@
   <img src="https://img.shields.io/badge/license-MIT-171817?style=flat-square&labelColor=f5f5f0&color=171817" alt="MIT license" />
   <img src="https://img.shields.io/badge/runtime-Python%203.9%2B-171817?style=flat-square&labelColor=6d91bd&color=171817" alt="Python 3.9 or later" />
   <img src="https://img.shields.io/badge/format-SKILL.md-171817?style=flat-square&labelColor=8069a5&color=171817" alt="Skill format: SKILL.md" />
+  <a href="https://linux.do/"><img src="https://img.shields.io/badge/LINUX.DO-community-171817?style=flat-square&labelColor=fbbf24&color=171817" alt="Linux.do community" /></a>
 </p>
 
 SevenWriter treats writing as a quality-control process, not synonym replacement or detector evasion. It first locks facts, numbers, names, citations, links, and commitments, then works on structure, tone, rhythm, and style. It can rewrite existing copy or draft from source material when the brief is still unclear.
