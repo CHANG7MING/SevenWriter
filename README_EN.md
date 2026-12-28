@@ -25,7 +25,8 @@
   <a href="./references/editorial-team.md">Three-seat editorial team</a> ·
   <a href="./references/scoring-rubric.md">Scoring rubric</a> ·
   <a href="./examples/README.md">Examples</a> ·
-  <a href="./benchmarks/quality/">Quality cases</a>
+  <a href="./benchmarks/quality/">Quality cases</a> ·
+  <a href="https://www.skills.sh/chang7ming/sevenwriter">skills.sh</a>
 </p>
 
 <p align="center">
@@ -33,6 +34,7 @@
   <img src="https://img.shields.io/badge/license-MIT-171817?style=flat-square&labelColor=f5f5f0&color=171817" alt="MIT license" />
   <img src="https://img.shields.io/badge/runtime-Python%203.9%2B-171817?style=flat-square&labelColor=6d91bd&color=171817" alt="Python 3.9 or later" />
   <img src="https://img.shields.io/badge/format-SKILL.md-171817?style=flat-square&labelColor=8069a5&color=171817" alt="Skill format: SKILL.md" />
+  <a href="https://www.skills.sh/chang7ming/sevenwriter"><img src="https://img.shields.io/badge/skills.sh-seven--writer-171817?style=flat-square&labelColor=fbbf24&color=171817" alt="skills.sh listing" /></a>
 </p>
 
 SevenWriter treats writing as a quality-control process, not synonym replacement or detector evasion. It first locks facts, numbers, names, citations, links, and commitments, then works on structure, tone, rhythm, and style. It can rewrite existing copy or draft from source material when the brief is still unclear.

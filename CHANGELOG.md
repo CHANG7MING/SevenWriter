@@ -5,6 +5,7 @@
 ### Added
 
 - README 增加 Skills CLI 一条命令安装入口与 Star 引导。
+- README 增加 skills.sh 目录链接与徽章。
 
 ## [0.3.0] — 2026-12-29
 
