@@ -15,7 +15,7 @@ from runtime.jury import SCENE_BRIEFS, aggregate, combined_score, select_panel, 
 from runtime.style import extract_style
 from runtime.router import SCENE_HINTS, SUBSCENE_HINTS, route
 from runtime.report import build_revision_plan, render_report
-from runtime.team import combine_with_sevenwriter, select_editorial_team
+from runtime.team import combine_with_sevenwriter, run_editorial_team, select_editorial_team
 
 
 class RuntimeTests(unittest.TestCase):
@@ -135,6 +135,53 @@ class RuntimeTests(unittest.TestCase):
         combined = combine_with_sevenwriter(90, {"status": "review", "team_score_100": 78})
         self.assertEqual(combined["total"], 86.4)
         self.assertEqual(combine_with_sevenwriter(90, {"status": "reject", "team_score_100": 0})["status"], "reject")
+
+    def test_editorial_team_evidence_veto_rejects(self):
+        class StubGenerator(Generator):
+            def __init__(self):
+                self.calls = 0
+
+            def generate_prompt(self, prompt):
+                self.calls += 1
+                if self.calls == 1:
+                    return json.dumps({"score": 2, "confidence": 0.9, "veto": True, "rationale": "关键事实无法确认"})
+                if self.calls == 2:
+                    return json.dumps({"text": "候选正文", "score": 4, "confidence": 0.8, "rationale": "根据证据包改写"})
+                return json.dumps({"score": 4, "confidence": 0.9, "veto": False, "rationale": "其余检查通过"})
+
+        team = run_editorial_team(StubGenerator(), "原稿", "改写", "email", {}, seed=3)
+        self.assertEqual(team["status"], "reject")
+        self.assertEqual(team["team_score_100"], 0.0)
+        self.assertEqual(team["vetoes"], ["evidence"])
+
+    def test_editorial_prompt_boundaries(self):
+        from runtime.team import _evidence_prompt, _review_prompt, _writer_prompt
+
+        team = select_editorial_team("customer-progress", seed=7)
+        members = {member["role"]: member for member in team["members"]}
+        evidence = _evidence_prompt(
+            members["evidence"], "原稿", "改写", "customer-progress", {}
+        )
+        writer = _writer_prompt(
+            members["writer"],
+            "原稿",
+            "改写",
+            "customer-progress",
+            {},
+            {"evidence_packet": {}},
+        )
+        review = _review_prompt(
+            members["final_review"],
+            "原稿",
+            "改写",
+            "customer-progress",
+            {},
+            {"evidence_packet": {}},
+            "候选",
+        )
+        self.assertIn("原稿是待审/待修文本", evidence)
+        self.assertIn("完整交付物", writer)
+        self.assertIn("交付物是否完整", review)
 
     def test_editorial_team_report_explains_each_seat(self):
         role = lambda label, name, score, rationale: {"role_label": label, "name": name, "score": score, "confidence": .9, "veto": False, "rationale": rationale, "strengths": ["通过项"], "issues": [], "delivery_advice": "可进入下一步", "evidence_packet": None, "change_log": [], "self_check": None}

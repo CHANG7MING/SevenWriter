@@ -110,7 +110,7 @@ Full tasks return a final copy, a detailed review report, a revision plan, and a
 
 ## Validation
 
-- 18 runtime tests pass.
+- 20 runtime tests pass.
 - 25 top-level scene quality cases pass structure validation.
 - 230 smoke cases run and are scored.
 - CI runs the checks on Python 3.9–3.14.

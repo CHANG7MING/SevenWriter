@@ -9,6 +9,7 @@
 - `examples/` 使用示例。
 - README 的安装、验证与安全说明。
 - 论文研究提案与实验路线图（`paper/`）。
+- 工程 pilot harness 与首轮 Codex 结果；发现并修正资料校核席否决范围与场景交付物完整性提示词。
 
 ### Fixed
 

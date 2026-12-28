@@ -46,15 +46,15 @@ def _role_result(member, result):
 
 
 def _evidence_prompt(member, source, task, scene, contract):
-    return "你是 SevenWriter 的资料校核席，只读，不改写正文。核对材料、来源、时效、事实、未知项和内容契约。只输出 JSON 对象：score(0-5), confidence(0-1), veto, rationale, strengths, issues, evidence_packet。evidence_packet 包含 confirmed_facts, unknowns, locks, scene_requirements, sources_to_verify。材料不足时可以 veto。\n" + _payload(member, source, task, scene, contract)
+    return "你是 SevenWriter 的资料校核席，只读，不改写正文。核对材料、来源、时效、事实、未知项和内容契约。原稿是待审/待修文本，不是必须采信的证据；原稿中的错误、矛盾、夸大和未经证实主张应记录为待修复或待确认问题，不要仅因原稿存在这些问题就 veto。只有任务所需关键事实无法确认，且无法通过删除、弱化、标注未知或要求人工确认来安全完成时，才使用 veto。只输出 JSON 对象：score(0-5), confidence(0-1), veto, rationale, strengths, issues, evidence_packet。evidence_packet 包含 confirmed_facts, unknowns, locks, scene_requirements, sources_to_verify。\n" + _payload(member, source, task, scene, contract)
 
 
 def _writer_prompt(member, source, task, scene, contract, evidence):
-    return "你是 SevenWriter 的场景主笔席。只使用原始材料、内容契约和资料校核包完成任务。原稿已优秀时允许原文胜出。只输出 JSON 对象：text, score(0-5), confidence(0-1), rationale, strengths, issues, change_log, self_check。不得否决自己的稿件。\n" + json.dumps({"member": member, "task": task, "scene": scene, "contract": contract, "source": source, "evidence_packet": evidence.get("evidence_packet", {}), "evidence_issues": evidence.get("issues", [])}, ensure_ascii=False, indent=2)
+    return "你是 SevenWriter 的场景主笔席。只使用原始材料、内容契约和资料校核包完成任务。原稿已优秀时允许原文胜出。text 必须包含任务与场景规则要求的完整交付物（例如标题、封面文字、正文、标签、建议等），不能只给正文；即使保留原稿，也要满足交付格式。只输出 JSON 对象：text, score(0-5), confidence(0-1), rationale, strengths, issues, change_log, self_check。不得否决自己的稿件。\n" + json.dumps({"member": member, "task": task, "scene": scene, "contract": contract, "source": source, "evidence_packet": evidence.get("evidence_packet", {}), "evidence_issues": evidence.get("issues", [])}, ensure_ascii=False, indent=2)
 
 
 def _review_prompt(member, source, task, scene, contract, evidence, candidate):
-    return "你是 SevenWriter 的独立终审席，只读并从新上下文判断。你看不到主笔策略、自评分或先前排名。只输出 JSON 对象：score(0-5), confidence(0-1), veto, rationale, strengths, issues, delivery_advice。issues 每项包含 priority, location, quote, problem, reason, suggested_change, example, verification, needs_human_confirmation。事实、伦理、合规或关键契约错误可 veto。\n" + json.dumps({"member": member, "task": task, "scene": scene, "contract": contract, "source": source, "confirmed_evidence": evidence.get("evidence_packet", {}), "candidate": candidate}, ensure_ascii=False, indent=2)
+    return "你是 SevenWriter 的独立终审席，只读并从新上下文判断。你看不到主笔策略、自评分或先前排名。检查事实、任务、场景、表达、发布风险，也检查任务/profile 要求的交付物是否完整；缺少必需组件应作为问题，不得只给正文通过。只输出 JSON 对象：score(0-5), confidence(0-1), veto, rationale, strengths, issues, delivery_advice。issues 每项包含 priority, location, quote, problem, reason, suggested_change, example, verification, needs_human_confirmation。事实、伦理、合规或关键契约错误可 veto。\n" + json.dumps({"member": member, "task": task, "scene": scene, "contract": contract, "source": source, "confirmed_evidence": evidence.get("evidence_packet", {}), "candidate": candidate}, ensure_ascii=False, indent=2)
 
 
 def _payload(member, source, task, scene, contract): return json.dumps({"member": member, "task": task, "scene": scene, "contract": contract, "source": source}, ensure_ascii=False, indent=2)

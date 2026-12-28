@@ -1,6 +1,6 @@
 # SevenWriter: Contract-First Multi-Agent Editorial Review for Chinese Writing
 
-**Status:** Research proposal, 2026-12-29. No model experiments, human evaluation, or paper draft have been completed yet.
+**Status:** Research proposal, 2026-12-29. A small engineering pilot has been run with a Codex CLI wrapper; see [`pilot/README.md`](./pilot/README.md). It is not a controlled experiment, and no human evaluation or paper draft exists yet.
 
 ## Working abstract
 

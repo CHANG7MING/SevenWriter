@@ -6,18 +6,20 @@
 
 ## 当前状态
 
-- 已有 25 条质量案例、230 条 smoke 基准、18 项运行时测试与 CI。
-- 还没有模型对比实验、人工评测、论文草稿或 arXiv 版本。
+- 已有 25 条质量案例、230 条 smoke 基准、20 项运行时测试与 CI。
+- 已完成一个 3 case、2 models 的工程 pilot（Codex CLI，非正式结果）；见 [`pilot/README.md`](./pilot/README.md)。
+- 还没有受控的模型对比实验、人工评测、论文草稿或 arXiv 版本。
 - 当前仓库的 CI 验证的是代码行为；它不能替代论文需要的质量评测。
 - #1 Paper of the Day 是 Hugging Face Daily Papers 的按天社区排名，不是论文录用结果，也不是必然目标。
 
 ## 文档
 
 - [研究提案](./PROPOSAL.md)：研究问题、方法、实验设计、风险、时间表与资源需求。
+- [工程 pilot](./pilot/README.md)：当前 harness、已发现问题与修复验证。
 
 ## 下一步
 
-1. 确定模型后端与预算。
+1. 确定受控模型后端与预算（当前 Codex CLI 可用，Claude CLI 余额不足，没有 raw API key）。
 2. 将质量案例从 25 条扩展到可支撑盲评的规模。
 3. 实现统一的实验与日志 harness。
 4. 用 20–30 条 case 做 pilot，检查任务分布、评分口径和标注一致性。
