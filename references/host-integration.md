@@ -28,5 +28,5 @@ python scripts/sevenwriter.py install --target <宿主的 skills/seven-writer �
 
 ```shell
 python scripts/sevenwriter.py analyze README.md --profile general
-python scripts/sevenwriter.py benchmark benchmarks/cases.jsonl
+python scripts/sevenwriter.py benchmark benchmarks/smoke/cases.jsonl
 ```

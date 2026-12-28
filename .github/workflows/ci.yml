@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Runtime tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate quality cases
+        run: python benchmarks/quality/validate_quality_cases.py
+
+      - name: Run smoke benchmark
+        run: |
+          python scripts/sevenwriter.py benchmark benchmarks/smoke/cases.jsonl --output /tmp/sevenwriter-smoke.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("/tmp/sevenwriter-smoke.json").read_text(encoding="utf-8"))
+          assert data["summary"]["count"] == 230
+          assert data["summary"]["scored"] == 230
+          print(f"smoke: {data['summary']['scored']}/{data['summary']['count']} scored, mean {data['summary']['mean']}")
+          PY
+
+      - name: Verify skill installation
+        run: |
+          rm -rf /tmp/sevenwriter-skill
+          python scripts/sevenwriter.py install --target /tmp/sevenwriter-skill

@@ -3,6 +3,10 @@
 </p>
 
 <p align="center">
+  中文 · <a href="./README_EN.md">English</a>
+</p>
+
+<p align="center">
   <strong>SEVENWRITER</strong><br>
   面向 AI Agent 的中文写作、改写、诊断与质量控制 Skill
 </p>
@@ -15,6 +19,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/CHANG7MING/SevenWriter/actions/workflows/ci.yml"><img src="https://github.com/CHANG7MING/SevenWriter/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/status-actively%20shaping-171817?style=flat-square&labelColor=74a46f&color=171817" alt="状态：持续完善中" />
   <img src="https://img.shields.io/badge/license-MIT-171817?style=flat-square&labelColor=f5f5f0&color=171817" alt="MIT 许可证" />
   <img src="https://img.shields.io/badge/runtime-Python%203.9%2B-171817?style=flat-square&labelColor=6d91bd&color=171817" alt="运行环境：Python 3.9 或更高版本" />
@@ -82,6 +87,18 @@ SevenWriter 默认在所有场景启用三人编辑部。无论是长文、SEO�
 
 报告不只给总分。每个维度都要说明得分理由、扣分理由、文本证据和提升条件，并生成位置化修改表。GPTZero 等检测器只能作为独立、低权重的外部信号，不进入质量总分。
 
+## 安装
+
+SevenWriter 是一个目录型 Skill，核心是 `SKILL.md`、`profiles/`、`references/` 与 `runtime/`。运行脚本只需要 Python 3.9+ 标准库。
+
+```shell
+git clone https://github.com/CHANG7MING/SevenWriter.git
+cd SevenWriter
+python3 scripts/sevenwriter.py install --target <宿主的 skills/seven-writer 目录>
+```
+
+安装目标必须不存在或为空；SevenWriter 不会猜测宿主目录，也不会覆盖已有 Skill。安装后，在 Agent 中直接说“使用 SevenWriter ……”即可；也可以让 Agent 读取本仓库的 `SKILL.md`，不复制脚本。不同宿主、生成后端与网页来源的接入方式见 [`references/host-integration.md`](./references/host-integration.md)。
+
 ## 快速使用
 
 让支持 Skill 的 Agent 读取 SevenWriter，然后像平常提需求一样说明材料、用途和必须保留的内容即可。例如：
@@ -132,7 +149,9 @@ SevenWriter 默认在所有场景启用三人编辑部。无论是长文、SEO�
 
 ## 想进一步了解
 
-日常使用从 [`SKILL.md`](./SKILL.md) 开始即可。场景规则、评分方法、事实保真、三人编辑部、学术指标和检测器边界都放在 `references` 中；示例与质量案例分别保存在 `examples` 和 `benchmarks` 中。普通使用者不需要理解内部程序结构。
+日常使用从 [`SKILL.md`](./SKILL.md) 开始即可。场景规则、评分方法、事实保真、三人编辑部、学术指标和检测器边界都放在 `references` 中；使用示例与质量案例分别保存在 [`examples`](./examples/README.md) 和 [`benchmarks`](./benchmarks/quality/README.md) 中。普通使用者不需要理解内部程序结构。
+
+如果你想参与改进，请先读 [`CONTRIBUTING.md`](./CONTRIBUTING.md)；安全问题的报告方式见 [`SECURITY.md`](./SECURITY.md)。
 
 ## 设计边界
 
@@ -144,11 +163,28 @@ SevenWriter 默认在所有场景启用三人编辑部。无论是长文、SEO�
 
 ## 当前验证
 
-- 17 项运行时测试通过。
+- 18 项运行时测试通过。
 - 25 个一级场景质量案例通过结构验证。
-- 核心运行时使用 Python 标准库，最低要求 Python 3.9+。
+- 230 条 smoke 基准可以运行并完成评分。
+- CI 在 Python 3.9–3.14 上运行以上检查。
+
+本地复现：
+
+```shell
+python3 -m unittest discover -s tests -v
+python3 benchmarks/quality/validate_quality_cases.py
+python3 scripts/sevenwriter.py benchmark benchmarks/smoke/cases.jsonl --output /tmp/sevenwriter-smoke.json
+```
+
+核心运行时使用 Python 标准库，最低要求 Python 3.9+。
 
 更完整的执行规则从 [`SKILL.md`](./SKILL.md) 开始阅读。
+
+## 安全与隐私
+
+- 生成后端的 API key 从环境变量读取，SevenWriter 不保存 key。
+- 抓取网页或调用外部模型时，文本会发送到对应端点；处理敏感材料前请确认授权与数据边界。
+- 安全问题请通过 GitHub Security Advisories 私下报告，不要公开提交包含敏感信息的 issue。
 
 ## 许可证
 
