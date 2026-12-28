@@ -131,6 +131,8 @@ python3 scripts/sevenwriter.py benchmark benchmarks/smoke/cases.jsonl --output /
 
 Security and privacy notes are in [`SECURITY.md`](./SECURITY.md). Contributions are welcome; read [`CONTRIBUTING.md`](./CONTRIBUTING.md) before opening a pull request.
 
+The research proposal and paper roadmap are in [`paper/README.md`](./paper/README.md) and [`paper/PROPOSAL.md`](./paper/PROPOSAL.md).
+
 ## License
 
 SevenWriter’s original content is released under the [MIT License](./LICENSE). External websites, papers, and open-source projects are research references only; their content and trademarks remain with their respective owners.

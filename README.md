@@ -153,6 +153,8 @@ python3 scripts/sevenwriter.py install --target <宿主的 skills/seven-writer �
 
 如果你想参与改进，请先读 [`CONTRIBUTING.md`](./CONTRIBUTING.md)；安全问题的报告方式见 [`SECURITY.md`](./SECURITY.md)。
 
+论文研究计划与当前进度见 [`paper/README.md`](./paper/README.md) 和 [`paper/PROPOSAL.md`](./paper/PROPOSAL.md)。
+
 ## 设计边界
 
 - 不用错别字、生僻词、随机长短句或无意义口语词伪造“真人感”。

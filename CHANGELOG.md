@@ -8,6 +8,7 @@
 - 英文 README、Contributing、Security、Changelog 与 PR 模板。
 - `examples/` 使用示例。
 - README 的安装、验证与安全说明。
+- 论文研究提案与实验路线图（`paper/`）。
 
 ### Fixed
 
