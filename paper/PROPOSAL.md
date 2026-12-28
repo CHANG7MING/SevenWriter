@@ -203,7 +203,6 @@ Target: an arXiv preprint in cs.CL; submission to Hugging Face Daily Papers afte
 
 The submission mechanics are documented in [A Guide to Hugging Face's Papers Page](https://huggingface.co/blog/AdinaY/a-guide-to-hugging-faces-papers-page).
 
-For early feedback and blind-rating recruitment, a Linux.do post is drafted in [`OUTREACH.md`](./OUTREACH.md).
 
 ## 9. Timeline and resources
 
@@ -218,14 +217,14 @@ For early feedback and blind-rating recruitment, a Linux.do post is drafted in [
 Needed:
 
 - Controlled model access for 2–3 backbones. Codex CLI and Antigravity CLI (Claude models) are currently available as agentic wrappers; raw APIs are still preferred for the controlled experiments. Antigravity CLI is signed in and has Claude/GPT quota, but its current quotas and model behavior must be reported.
-- 3 human raters and a small annotation budget. Raters are not yet confirmed; Linux.do outreach is drafted in [`OUTREACH.md`](./OUTREACH.md).
+- 3 human raters and a small annotation budget. Raters are not yet confirmed.
 - Public benchmark release is approved (see data section).
 - Authorship and AI-assistance disclosure decisions.
 
 ## 10. Immediate next actions
 
 1. Decide whether to use agentic CLI wrappers (Codex + Antigravity) or obtain raw APIs for the controlled experiments.
-2. Confirm whether 100–150 curated cases and 3 human raters are feasible; the Linux.do outreach draft is ready for the owner to post.
+2. Confirm whether 100–150 curated cases and 3 human raters are feasible.
 3. Expand the 25 cases to 60, keeping a dev/test split.
 4. Freeze the prompt contract and rerun the pilot with both model families.
 5. Run a 20-case pilot and hold a protocol review before the full experiment.

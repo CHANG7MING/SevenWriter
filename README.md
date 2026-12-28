@@ -24,7 +24,6 @@
   <img src="https://img.shields.io/badge/license-MIT-171817?style=flat-square&labelColor=f5f5f0&color=171817" alt="MIT 许可证" />
   <img src="https://img.shields.io/badge/runtime-Python%203.9%2B-171817?style=flat-square&labelColor=6d91bd&color=171817" alt="运行环境：Python 3.9 或更高版本" />
   <img src="https://img.shields.io/badge/format-SKILL.md-171817?style=flat-square&labelColor=8069a5&color=171817" alt="形式：SKILL.md" />
-  <a href="https://linux.do/"><img src="https://img.shields.io/badge/LINUX.DO-community-171817?style=flat-square&labelColor=fbbf24&color=171817" alt="Linux.do 社区" /></a>
 </p>
 
 SevenWriter 不把“去 AI 味”理解成删几个词、故意写错字或追着检测器分数跑。它先确认任务和场景，锁住事实、数字、专名、引用、链接与承诺边界，再处理结构、语气、节奏和文风。
