@@ -1,6 +1,12 @@
 # Changelog
 
-## [Unreleased] — 2026-12-29
+## [Unreleased]
+
+### Added
+
+- README 增加 Skills CLI 一条命令安装入口与 Star 引导。
+
+## [0.3.0] — 2026-12-29
 
 ### Added
 

@@ -12,6 +12,15 @@
 </p>
 
 <p align="center">
+  <code>npx skills add CHANG7MING/SevenWriter --skill seven-writer</code>
+</p>
+
+<p align="center">
+  <a href="https://github.com/CHANG7MING/SevenWriter"><b>⭐ Star SevenWriter</b></a>
+  · If it saves one bad rewrite, a star helps
+</p>
+
+<p align="center">
   <a href="./SKILL.md">Skill specification</a> ·
   <a href="./references/editorial-team.md">Three-seat editorial team</a> ·
   <a href="./references/scoring-rubric.md">Scoring rubric</a> ·
@@ -88,6 +97,14 @@ Reports explain each score with reasons, evidence, deductions, and conditions fo
 
 SevenWriter needs Python 3.9+ for its scripts, with no third-party runtime dependencies.
 
+The recommended path is the Skills CLI (requires Node.js), which detects your host and links the skill:
+
+```shell
+npx skills add CHANG7MING/SevenWriter --skill seven-writer
+```
+
+Or clone and install manually:
+
 ```shell
 git clone https://github.com/CHANG7MING/SevenWriter.git
 cd SevenWriter
@@ -136,3 +153,5 @@ The research proposal and paper roadmap are in [`paper/README.md`](./paper/READM
 ## License
 
 SevenWriter’s original content is released under the [MIT License](./LICENSE). External websites, papers, and open-source projects are research references only; their content and trademarks remain with their respective owners.
+
+If SevenWriter helps your writing or agent workflow, a star or a concrete failure case in Issues helps decide how fast the public experiments and scene rules improve.

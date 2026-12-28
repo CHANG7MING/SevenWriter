@@ -12,6 +12,15 @@
 </p>
 
 <p align="center">
+  <code>npx skills add CHANG7MING/SevenWriter --skill seven-writer</code>
+</p>
+
+<p align="center">
+  <a href="https://github.com/CHANG7MING/SevenWriter"><b>⭐ Star SevenWriter</b></a>
+  · 如果它帮你避免了一次糟糕的改写，欢迎给个 Star
+</p>
+
+<p align="center">
   <a href="./SKILL.md">使用说明</a> ·
   <a href="./references/editorial-team.md">三人编辑部</a> ·
   <a href="./references/scoring-rubric.md">评分方法</a> ·
@@ -90,6 +99,14 @@ SevenWriter 默认在所有场景启用三人编辑部。无论是长文、SEO�
 ## 安装
 
 SevenWriter 是一个目录型 Skill，核心是 `SKILL.md`、`profiles/`、`references/` 与 `runtime/`。运行脚本只需要 Python 3.9+ 标准库。
+
+推荐用 Skills CLI 安装（需要 Node.js）；它会自动检测宿主并链接 Skill：
+
+```shell
+npx skills add CHANG7MING/SevenWriter --skill seven-writer
+```
+
+也可以手动克隆后安装：
 
 ```shell
 git clone https://github.com/CHANG7MING/SevenWriter.git
@@ -191,3 +208,5 @@ python3 scripts/sevenwriter.py benchmark benchmarks/smoke/cases.jsonl --output /
 ## 许可证
 
 SevenWriter 自有内容采用 [MIT License](./LICENSE) 发布。外部网站、论文和开源项目仅作为研究参考，其内容与商标仍归各自权利人所有。
+
+如果 SevenWriter 对你的写作或 Agent 工作流有帮助，欢迎给一个 Star，或把具体失败案例发到 Issues；这会直接决定后续公开实验和场景规则继续完善的速度。
