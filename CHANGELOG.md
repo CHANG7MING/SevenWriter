@@ -10,11 +10,14 @@
 - README 的安装、验证与安全说明。
 - 论文研究提案与实验路线图（`paper/`）。
 - 工程 pilot harness 与首轮 Codex 结果；发现并修正资料校核席否决范围与场景交付物完整性提示词。
+- Antigravity/Claude 第二模型家族 pilot；修正 reviewer 返回字符串 issues 时的报告渲染崩溃。
+- Linux.do 外部分享与盲评招募草稿。
 
 ### Fixed
 
 - 修正 README 中过时的运行时测试数量。
 - 修正宿主集成文档中的 smoke benchmark 路径。
+- 报告构建兼容 reviewer 以字符串返回 `issues`，避免 `render_report` 在 team 模式下崩溃。
 
 ## [0.2.0] — 2026-08-16
 

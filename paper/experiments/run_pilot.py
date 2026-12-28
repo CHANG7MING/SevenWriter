@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from paper.experiments.agy_backend import AgyGenerator
 from paper.experiments.codex_backend import CodexGenerator
 from runtime.contract import Contract, infer_contract, validate_contract
 from runtime.pipeline import run_pipeline
@@ -121,7 +122,9 @@ def checks(output: str, case: dict, contract: Contract) -> dict:
     }
 
 
-def run_case(case: dict, model: str, profile_text: str, run_label: str) -> dict:
+def run_case(
+    case: dict, model: str, profile_text: str, run_label: str, backend: str
+) -> dict:
     log_path = (
         ROOT
         / "paper"
@@ -130,7 +133,12 @@ def run_case(case: dict, model: str, profile_text: str, run_label: str) -> dict:
         / run_label
         / f"{model}-{case['id']}.jsonl"
     )
-    generator = CodexGenerator(model=model, log_path=log_path)
+    if backend == "codex":
+        generator = CodexGenerator(model=model, log_path=log_path)
+    elif backend == "agy":
+        generator = AgyGenerator(model=model, log_path=log_path)
+    else:
+        raise ValueError(f"unknown backend: {backend}")
     task = build_task(case, profile_text)
     contract = contract_for(case)
     source = case["input"]
@@ -185,6 +193,7 @@ def run_case(case: dict, model: str, profile_text: str, run_label: str) -> dict:
         "intent": case["intent"],
         "draft_state": case["draft_state"],
         "model": model,
+        "backend": backend,
         "systems": {
             "single_agent": {
                 "output": baseline_text,
@@ -216,6 +225,7 @@ def main() -> int:
         help="comma-separated ids from benchmarks/quality/cases.jsonl",
     )
     parser.add_argument("--models", default="gpt-6.1-sol")
+    parser.add_argument("--backend", choices=("codex", "agy"), default="codex")
     parser.add_argument(
         "--output",
         default="paper/pilot/results.jsonl",
@@ -242,7 +252,7 @@ def main() -> int:
                     f"[run] model={model} case={case_id} scene={case['scene']}",
                     flush=True,
                 )
-                row = run_case(case, model, profile_text, args.run_label)
+                row = run_case(case, model, profile_text, args.run_label, args.backend)
                 row["created_at"] = datetime.now(timezone.utc).isoformat()
                 handle.write(json.dumps(row, ensure_ascii=False) + "\n")
                 handle.flush()

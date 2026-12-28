@@ -194,6 +194,15 @@ class RuntimeTests(unittest.TestCase):
         self.assertIn("温书晴 · 独立终审席", report)
         self.assertIn("来源与锁定项完整", report)
 
+    def test_report_accepts_string_issues(self):
+        issues = ["缺少来源"]
+        role = lambda label, name: {"role_label": label, "name": name, "score": 4, "confidence": .9, "veto": False, "rationale": "可复核。", "strengths": [], "issues": issues, "delivery_advice": "补齐来源", "evidence_packet": None, "change_log": [], "self_check": None}
+        team = {"team_score_100": 80, "status": "review", "results": {"evidence": role("资料校核席", "甲"), "writer": role("场景主笔席", "乙"), "final_review": role("独立终审席", "丙")}}
+        result = {"total": 88, "combined": {"rubric": 88, "team": 80, "total": 85.6}, "dimensions": {}, "failures": [], "warnings": [], "evidence": {"analysis": {"findings": []}}, "team": team}
+        run = {"job": {"effective_scene": "email"}, "team": team, "selected": {"name": "editorial-team", "text": "成稿", "score": result}, "history": []}
+        report = render_report(run, build_revision_plan(run))
+        self.assertIn("缺少来源", report)
+
     def test_editorial_team_pipeline_writes_artifacts(self):
         class StubGenerator(Generator):
             def __init__(self): self.calls = 0

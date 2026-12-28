@@ -3,6 +3,13 @@ from __future__ import annotations
 import json
 
 
+def _issue_mapping(issue: object) -> dict:
+    """Normalize reviewer issues returned as strings or objects."""
+    if isinstance(issue, dict):
+        return dict(issue)
+    return {"problem": str(issue)}
+
+
 def build_revision_plan(run: dict) -> dict:
     selected = run["selected"]
     score = selected["score"]
@@ -25,7 +32,7 @@ def build_revision_plan(run: dict) -> dict:
         must_fix.append({"tag": "council.veto", "priority": "P0", "reviewer": veto.get("title"), "current": veto.get("evidence"), "problem": "事实与边界评审否决", "reason": veto.get("rationale") or "存在实质事实或契约风险", "suggested_change": "修复后重新提交三人评审", "example": "", "verification": "由材料持有人核对", "needs_human_confirmation": True})
     for ballot in council.get("ballots", []):
         for issue in ballot.get("issues") or []:
-            normalized = {"reviewer": ballot.get("title"), **issue}
+            normalized = {"reviewer": ballot.get("title"), **_issue_mapping(issue)}
             normalized.setdefault("priority", "P1")
             normalized.setdefault("verification", "按评审证据复核")
             (must_fix if normalized["priority"] == "P0" else should_fix).append(normalized)
@@ -35,7 +42,7 @@ def build_revision_plan(run: dict) -> dict:
         if role_result.get("veto"):
             must_fix.append({"tag": f"team.{role}.veto", "priority": "P0", "reviewer": role_result.get("name"), "current": "否决", "problem": f"{role_result.get('role_label', role)}否决", "reason": role_result.get("rationale") or "存在关键风险", "suggested_change": "按问题清单修复后重新提交独立复核", "example": "", "verification": role_result.get("delivery_advice") or "由材料持有人或专业人员核对", "needs_human_confirmation": True})
         for issue in role_result.get("issues") or []:
-            normalized = {"reviewer": role_result.get("name"), **issue}
+            normalized = {"reviewer": role_result.get("name"), **_issue_mapping(issue)}
             normalized.setdefault("priority", "P1")
             normalized.setdefault("verification", "按该席位的证据与建议复核")
             (must_fix if normalized["priority"] == "P0" else should_fix).append(normalized)

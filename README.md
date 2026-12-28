@@ -165,7 +165,7 @@ python3 scripts/sevenwriter.py install --target <宿主的 skills/seven-writer �
 
 ## 当前验证
 
-- 20 项运行时测试通过。
+- 21 项运行时测试通过。
 - 25 个一级场景质量案例通过结构验证。
 - 230 条 smoke 基准可以运行并完成评分。
 - CI 在 Python 3.9–3.14 上运行以上检查。
